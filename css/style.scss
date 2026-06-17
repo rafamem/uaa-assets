@@ -1,0 +1,2076 @@
+/*!
+Agencia Moderna http://www.agenciamoderna.es/
+Cliente: Universidad Autónoma de Asunción;
+Diseño: Belén Longhi;
+Maqueta Desktop: Silvia Arzamendia;
+Programación: Hermann Schimpf;
+*/
+
+//*** ¡¡No compilar, todo está en duro en el .css!! ***
+
+$colors: (
+	dark: #2A2A2A,
+	dark_red: #BE2C2E,
+	red: #D93235,
+	beige: #C1B4A3,
+	yellow: #F39C12,
+	light_gray: #F3F2F1,
+	light_beige: #EDEAE3,
+	dark_gray: #8C8888,
+	white: #ffffff
+);
+
+$s_medium: 720px;
+$s_large: 997px;
+$s_extralarge: 1200px;
+
+$uaafont: 'Montserrat', sans-serif;
+
+@mixin formlabel($formtheme){
+	$textcolor: map-get($colors, dark);
+	@if $formtheme == redform {
+		$textcolor: white;
+	}
+	font-size: 12px;
+	text-transform: uppercase;
+	color: $textcolor;
+	font-weight: bold;
+    margin-bottom: 0;
+    letter-spacing: 1px;
+}
+
+@mixin formfield($formtheme){
+	$textcolor: map-get($colors, dark);
+	$bordercolor: 2px solid map-get($colors,red);
+	@if $formtheme == redform {
+		$textcolor: white;
+		$bordercolor: 2px solid map-get($colors,white);
+	}
+	color: $textcolor;
+	border: none;
+	border-radius: 0;
+	-webkit-appearance: none;
+	border-bottom: $bordercolor;
+	background-color: transparent;
+	&:focus, &:active{
+		outline: none;
+		box-shadow: none;
+		background-color: transparent;
+		border-bottom: $bordercolor;
+		color: $textcolor !important;
+	}
+}
+
+@mixin formfield_placeholder($formtheme){
+	$textcolor: map-get($colors, dark_gray);
+	@if $formtheme == redform {
+		$textcolor: map-get($colors, light_gray);
+	}
+	color:$textcolor !important;
+}
+
+
+@mixin fuerafocus{
+	outline: none;
+	box-shadow:none;
+}
+
+
+@mixin accordion_block($accordiontheme){
+	$textcolor:  map-get($colors, dark);
+	$bordercolor: lighten((map-get($colors, dark)), 60%);
+	@if $accordiontheme == dark_accordion {
+		$textcolor:  map-get($colors, white);
+		$bordercolor: darken((map-get($colors, white)), 80%);
+	}
+	h5, .card-body, p, ul, li{
+		color: $textcolor;
+		border-bottom-color:$bordercolor;
+	}
+
+}
+
+body{
+	font-family: $uaafont;
+	/* background-color: map-get($colors, dark);*/
+	background-color: #000000;
+}
+
+*{
+	//transition: all .2s linear;
+	&:focus{
+		@include fuerafocus;
+	}
+}
+
+h1{
+	font-size: 24px;
+	font-weight: bold;
+}
+
+h2{
+	font-size: 22px;
+	font-weight: bold;
+}
+
+h3{
+	font-size: 18px;
+	text-transform: uppercase;
+}
+
+h5{
+	font-size: 16px;
+	text-transform: uppercase;
+}
+
+p{
+	color: map-get($colors, dark_gray);
+	&.obsequios{
+		background: url('../img/gift.svg') no-repeat;
+		background-size: 22px;
+		padding: 0px 10px 7px 32px;
+    	margin: 0 0 6px 0;
+	}
+}
+
+.btn-primary{
+	background-color: map-get($colors,red);
+	color:  map-get($colors,white);
+	border: none;
+	padding: 8px 18px;
+	font-weight: normal;
+	border-radius: 0;
+	display: inline-block;
+	font-size: 14px;
+	&:hover{
+		background-color: map-get($colors,yellow);
+		text-decoration: none;
+	}
+	&:focus{
+		@include fuerafocus;
+	}
+}
+
+.btn-secondary{
+	background-color: map-get($colors,yellow);
+	color:  map-get($colors,white);
+	border: none;
+	padding: 18px 42px;
+	font-weight: bold;
+	border-radius: 0;
+	display: inline-block;
+	&:hover{
+		background-color: map-get($colors,white);
+		color:  map-get($colors,yellow);
+		text-decoration: none;
+	}
+	&:focus{
+		@include fuerafocus;
+	}
+}
+
+.link-primary,  section.big_lista a{
+	color: map-get($colors, red);
+	text-decoration: none;
+	border-bottom: 2px solid map-get($colors, red);
+	font-weight: bold;
+	&:hover, &:focus, &:visited{
+		color: map-get($colors, red);
+		text-decoration: none;
+		padding-left: 6px;
+	}
+	&:focus{
+		@include fuerafocus;
+	}
+}
+
+.link-secondary{
+	color: map-get($colors, yellow);
+	text-decoration: none;
+	border-bottom: 2px solid map-get($colors, yellow);
+	font-weight: bold;
+	&:hover, &:focus, &:visited{
+		color: map-get($colors, yellow);
+		text-decoration: none;
+		padding-left: 6px;
+	}
+	&:focus{
+		@include fuerafocus;
+	}
+}
+
+.color_white{
+	color: map-get($colors, white);
+}
+.color_dark{
+	color: map-get($colors, dark);
+}
+
+.overlapping{
+	/* margin-top: -30px */
+}
+
+section{
+	position: relative;
+}
+
+section.slidervideosfotos{
+	z-index: 30;
+	margin-top: 0;
+	margin-bottom: 0;
+	.overlapping{
+		/*margin-top: -80px; */
+    	/* background: white; */
+	}
+	h3, h1, p, a.link-primary{
+		margin-left: 22px;
+    	margin-right: 22px;
+	}
+	h1{
+		font-size: 20px;
+	}
+	h2.titblanco{
+		color:  map-get($colors, white);
+		font-size: 16px;
+		text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.9);
+		margin-top: 21px;
+	}
+	h3{
+		font-size: 13px;
+
+		margin-bottom: 0;
+	}
+	p{
+		font-size: 11px;
+		@media screen and  (min-width: $s_extralarge){
+	    	font-size: 13px;
+		}
+		color: map-get($colors, dark);
+		line-height: 120%;
+	}
+	.cajita_news{
+		background: map-get($colors, dark);
+		.r_cajita{ min-height: 100px;}
+		a.link-primary{
+			font-size: 11px;
+			margin-left: 0;
+			transition: .2s linear all;
+			color: map-get($colors, yellow);
+			border-bottom-color: map-get($colors, yellow);
+		}
+		p.c_fecha{
+			color: map-get($colors, light_gray);
+			font-size: 10px;
+			margin-bottom: 6px;
+			margin-left: 0;
+		}
+		h3{
+			margin-left: 0;
+			text-transform: none;
+			a{
+				font-size: 13px;
+				font-weight: lighter;
+				color: map-get($colors, white);
+				margin-left: 0;
+				transition: all .2s linear;
+				&:hover{
+					color: map-get($colors, yellow);
+					text-decoration: none;
+				}
+			}
+		}
+		.news_thumb{
+			a{
+				transition: .2s linear all;
+				&:hover{
+					background: rgba(0,0,0,.3)
+				}
+			}
+		}
+	}
+	.big_slick_slide{
+		transform: translate3d(0,0,0);
+		backface-visibility: hidden;
+		.btn-primary{
+			margin-left: 22px;
+		}
+	}
+	/*.slick-track,
+	.slick-list {
+	perspective: 2000;
+	backface-visibility: hidden;
+	}*/
+	.big_image_container{
+		padding: 0
+	}
+	.columna_slider{
+		position: relative;
+		background: map-get($colors, white);
+		/*height: 322px;*/
+	}
+	.arrowslider{
+		z-index: 1000;
+	    width: 100%;
+	    position: absolute;
+	    bottom: 0;
+	    .slick-next{
+	    	background-color:map-get($colors, red);
+	    	background-image:url(../img/arrow_right.svg);
+	    	float: left;
+	    }
+	    .slick-prev{
+	    	background-color:map-get($colors, yellow);
+	    	background-image:url(../img/arrow_left.svg);
+	    	float: right;
+	    }
+	    .slick-next, .slick-prev{
+	    	width: 48px;
+	    	height: 48px;
+	    	background-repeat: no-repeat;
+	    	background-position: center center;
+	    	&:hover{
+	    		cursor: pointer
+	    	}
+	    }
+	    .slick-disabled{
+	    	.slick-next, .slick-prev{
+	    		background-color: map-get($colors, dark_gray);
+	    		&:hover{
+	    			cursor: initial
+	    		}
+	    	}
+	    }
+    }
+}
+
+
+
+section.itemsclickeables{
+	z-index: 29;
+	padding: 220px 0 140px 0;
+	background-size: cover;
+	margin-top: -68px;
+	& *{
+		text-align: center;
+	}
+	h1{
+		margin-bottom: 42px;
+	}
+	a.itemclickeable{
+		display: block;
+		height: 360px;
+		padding-top: 42px;
+		position: relative;
+		.container_ico{
+			height: 100px;
+			.ico_clickeable{
+				margin-bottom: 32px;
+				&.ico_amarillo{
+					display: none;
+					margin: 0 auto 32px auto;
+				}
+				&.ico_negro{
+					margin: 0 auto 32px auto;
+				}
+			}
+		}
+		h2{
+			color: map-get($colors, dark);
+			text-decoration: none;
+		}
+		p{
+			color: map-get($colors, dark);
+			padding:10px;
+		}
+		.flechabottom{
+			display:none;
+			background: map-get($colors,yellow) url(../img/arrow_right.svg) no-repeat center center;
+			background-size: 12px;
+			height: 42px;
+			width: 100%;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+		}
+		&:hover{
+			background-color: map-get($colors,red);
+			text-decoration: none;
+			h2, p{
+				text-decoration: none;
+				color: map-get($colors, white)
+			}
+			.ico_clickeable{
+				&.ico_amarillo{
+					display: block;
+				}
+				&.ico_negro{
+					display: none;
+				}
+			}
+			.flechabottom{
+				display: block;
+			}
+		}
+	}
+}
+
+section.formulariogrande{
+	z-index: 28;
+	.cajablanca{
+		background: map-get($colors,white);
+		padding: 20px;
+		.form-row{
+			margin-bottom: 3px
+		}
+	}
+	.btn-primary{
+		margin: 0 ;
+	}
+	h1{
+		font-size: 22px;
+		line-height: 120%;
+	}
+}
+
+
+.p_contacto{
+	.formulariogrande{
+		padding: 80px 0 0 0;
+		padding-bottom:120px;
+	}
+}
+
+.formulario_inscripcion{
+	label{
+		@include formlabel(whiteform);
+		margin-bottom: 0;
+
+	}
+	input.form-control, select.form-control, textarea.form-control{
+		@include formfield(whiteform);
+		padding: 0;
+	}
+	select.form-control{
+		background: url(../img/chevron-bottom.svg) no-repeat right center;
+	}
+
+	::placeholder { @include formfield_placeholder(lightform); }
+}
+
+.modal{
+	.modal-dialog{
+		margin: 4rem auto;
+	}
+	.modal-header{
+		border: none;
+		.modal-title {
+		    margin-bottom: 0;
+		    line-height: 1.5;
+		    color: map-get($colors, white);
+		    text-transform: none;
+		    font-size: 38px;
+		    font-weight: bold;
+		    border: none;
+		}
+		.close{
+			background:url(../img/cerrar.svg) no-repeat;
+			width: 32px;
+			height: 32px;
+			background-size:cover;
+			margin: 20px 0 0 0;
+			opacity: 1;
+		}
+	}
+	.modal-content{
+		border:none;
+		padding: 32px;
+    	border-radius: 0;
+    	.btn-primary, .btn-secondary{
+    		margin: 32px 0 0 0;
+    		float: right;
+    	}
+    	p{
+    		padding:6px;
+    		margin: 0;
+    	}
+	}
+	&.modal_promo{
+		.modal-content{
+			padding:0;
+		}
+	}
+}
+
+section#homebottom{
+	a.cajagris{
+		display: flex;
+		background-color: map-get($colors, dark_gray);
+		min-height: 180px;
+		align-items: center;
+		justify-content: center;
+		background-size: 100%;
+		background-position: center center;
+		transition: .2s linear all;
+		h1{
+			color: map-get($colors, white);
+			text-align: center;
+			font-size: 18px;
+			transition: .2s linear all;
+		}
+		&:hover{
+			background-size: 116%;
+		}
+		&:hover h1{
+			font-size: 16px;
+		}
+		&:hover, &:hover h1{
+			text-decoration: none;
+		}
+	}
+}
+
+.fondoarbol{
+	background: url(../img/bg_beige.jpg) no-repeat left top;
+	background-size: cover;
+}
+.fondogris{
+	background: map-get($colors, light_gray);
+}
+.fondoblanco{
+	background: map-get($colors, white);
+}
+.fondooscuro{
+	background: map-get($colors, black);
+}
+.fondo_beige{
+	background: url("../img/fondo_escudo_beige.jpg") map-get($colors, beige);
+}
+.fondonegroalpha{
+	background: rgba(0,0,0,.5);
+}
+
+section.acreditaciones{
+	z-index: 27;
+	background: url(../img/aguila.svg) map-get($colors, dark) no-repeat left bottom;
+	margin-top: -320px;
+	padding: 480px 0 300px 0;
+	p{
+		color: #fff;
+		padding-top: 42px;
+	}
+	h1{
+		margin-bottom: 82px;
+	}
+}
+
+section.bloghome{
+	z-index: 32;
+	margin-top: 100px;
+	padding-bottom:200px;
+	.big_blog_img{
+		height: 400px;
+		background-size:cover;
+	}
+	h1,h3,p, .link-primary, .btn-primary{
+		margin-left:22px;
+		margin-right:22px;
+	}
+	h1{
+		font-size: 30px;
+		&.bigt{
+			font-size: 54px;
+			color: #000;
+		}
+	}
+	h3{
+		padding: 22px 0 0 22px;
+		text-shadow: 1px 1px 1px #000;
+	}
+	p{
+		&.fecha{
+			font-size: 13px;
+			padding-top:32px;
+		}
+	}
+	.col_blog_grande{
+		background: map-get($colors,light_beige);
+		padding-bottom: 32px;
+		position: relative;
+		.arrowblogslider{
+			position: absolute;
+			bottom: 20px;
+			right: 20px;
+			z-index: 100;
+			.slick-prev{
+				background-image:url(../img/arrow_left_rojo.svg);
+				&:hover{
+					cursor: pointer
+				}
+			}
+			.slick-next{
+				background-image:url(../img/arrow_right_rojo.svg);
+				&:hover{
+					cursor: pointer
+				}
+			}
+			.slick-prev, .slick-next{
+				width: 32px;
+				height: 32px;
+				display: inline-block;
+				background-repeat: no-repeat;
+				background-position: center center;
+			}
+		}
+	}
+	.col_blog_lista{
+		background: map-get($colors, white);
+		.link-primary{
+			margin-bottom: 12px;
+			display: inline-block;
+		}
+		h1{
+			font-size: 23px;
+		}
+		.btn-primary{
+			margin-top: 22px;
+		}
+	}
+}
+
+
+section.suscribe{
+	background: map-get($colors, red);
+	padding: 60px 0;
+	label{
+		@include formlabel(redform);
+	}
+	input{
+		@include formfield(redform);
+		border-bottom-color: map-get($colors, white);
+	}
+	::placeholder { @include formfield_placeholder(redform); }
+}
+
+
+
+.accordion{
+	.card, .card-header{
+		background: transparent;
+		border: none;
+	}
+	h5{
+		background-image: url("../img/plus.svg");
+		background-repeat: no-repeat;
+		background-position: 11px 12px;
+		padding: 10px 12px 34px 34px;
+		border-bottom-width: 1px;
+		border-bottom-style: solid;
+		margin: 0;
+		&:hover{
+			cursor: pointer
+		}
+	}
+
+	@include accordion_block('dark_accordion');
+}
+
+.plantel_docente{
+	.accordion{
+		.card-header {
+    		padding: 0 0 16px 0;
+			h5{
+				color: map-get($colors, dark);
+			    background-position: 0 1px;
+			    padding: 0px 6px 15px 24px;
+			    border-bottom-color: map-get($colors, dark_gray);
+			    font-size: 12px;
+			    text-transform: none;
+			    font-weight: bold;
+			}
+		}
+		.card-body{
+			padding:0 26px;
+			ul{
+				padding: 0;
+				li{
+				    color: map-get($colors, dark);
+				    border-bottom-color: #333333;
+				    list-style: none;
+				    font-size: 12px;
+				}
+			}
+		}
+	}
+}
+
+section.regular_text{
+	padding: 0px 0 40px 0;
+	h2{
+		font-size: 22px;
+		color: map-get($colors, dark);
+		margin: 15px 0;
+	}
+	h3{
+		margin-bottom: 32px;
+	}
+	.thumblinkslink{
+		display: block;
+		height: 260px;
+	}
+	img{
+		margin-bottom: 12px;
+		max-width: 100%
+	}
+
+	@include accordion_block('light_accordion');
+	a{
+		color:  map-get($colors,red);
+	}
+	.sidebar{
+		background-color: map-get($colors,light_beige);
+		font-size: 12px;
+    	line-height: 142%;
+    	padding: 32px 22px;
+    	height: 100%;
+		h2{
+		    text-transform: uppercase;
+		    font-size: 15px;
+		    margin: 0 0 8px 0;
+		}
+	}
+}
+
+section.plantel_docente{
+
+	h2{
+		font-size: 22px;
+	}
+	.cada_profe{
+		background-color:  map-get($colors,dark);
+		margin-bottom: 6px;
+		.cada_profe_thumb{
+			min-height: 120px;
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-position: center center;
+		}
+		.cada_profe_info{
+			width: 100%;
+			h5, p{
+				padding: 0;
+			    margin: 0;
+			    font-size: 13px;
+			    font-weight: lighter;
+			    color:  map-get($colors, white);
+
+			}
+			h5{
+				font-size: 16px;
+				color: #fff;
+				font-weight: bold;
+				color:  map-get($colors, white);
+				text-transform: none;
+			}
+			.link-primary{
+				font-size: 13px;
+    			font-weight: lighter;
+    			color:  map-get($colors, yellow);
+    			border-bottom-color: map-get($colors, yellow);
+    			transition: .2s linear all;
+			}
+			h5, p, a{
+				margin-left: 12px;
+			}
+		}
+	}
+	&.fullwidth{
+		> .container{
+			padding: 40px 0 80px 0;
+		}
+	}
+
+}
+
+
+section.big_accordion{
+	background: map-get($colors, light_beige);
+	padding: 40px 0;
+	h2{
+		font-size: 19px;
+	}
+	h3{
+		padding-bottom: 42px
+	}
+	p{
+		font-size: 13px;
+	}
+	a{
+		color: map-get($colors, red);
+	}
+
+	@include accordion_block('light_accordion');
+	&.fondooscuro{
+		p, h2, h3{
+			color: map-get($colors, white);
+		}
+		background-color: map-get($colors, dark)
+	}
+	.card-header{
+		padding: 0;
+	}
+	h5{
+	    padding: 12px 0 12px 26px;
+	    display: block;
+	    background-position: 0 15px;
+	}
+}
+
+.quizas_interese{
+	background-color: map-get($colors, white);
+	padding-top:42px;
+	padding-bottom: 42px;
+	h3{
+		text-transform: none;
+		font-weight: bold;
+		font-size: 22px;
+		margin-bottom: 17px;
+	}
+}
+
+section.thumbs_carreras{
+	background: map-get($colors, light_gray);
+	margin-top: -520px;
+	padding: 600px 0 100px 0;
+	z-index: 19;
+	h3{
+		margin-bottom: 32px;
+		text-transform: none;
+		font-weight: bold;
+	}
+	.trescarreras{
+		margin-bottom: 32px;
+	}
+	a.cada_carrera{
+		height: 320px;
+		width: 100%;
+		display: block;
+		position: relative;
+		text-decoration: none;
+		background-position: center !important;
+    	background-size: 100% !important;
+		background-color: map-get($colors, dark_gray);
+		backface-visibility: hidden;
+		background-blend-mode: hard-light;
+		&:hover{
+			text-decoration: none;
+			background-color: map-get($colors, red) !important;
+			.h2, p{
+				text-decoration: none
+			}
+			.info_bottom{
+
+			}
+		}
+		h2, p{
+			color: map-get($colors, white);
+			padding: 12px 12px 0 12px;
+			margin: 0;
+		}
+		p{
+			padding-top: 32px;
+		}
+		.info_bottom{
+			background-image: url(../img/flecharoja.svg);
+			background-repeat: no-repeat;
+			background-position: right center;
+			background-size: 82px;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			height: 74px;
+			width: 100%;
+			padding-left:12px;
+			.img_acreditacion{
+				max-height: 60px;
+				/* margin: 0 auto; */
+				max-width: 130px;
+			}
+		}
+
+	}
+	&.quizas_interese{
+		margin-top: 0;
+		padding-top:120px;
+	}
+	&.postgrados_carusels{
+		background: map-get($colors, light_beige);
+		padding-top: 100px;
+		margin-top: 0px;
+	}
+	.cont_carrera{
+		padding: 12px;
+	}
+	.slick-next{
+    	background-color:map-get($colors, red);
+    	background-image:url(../img/arrow_right.svg);
+
+    }
+    .slick-prev{
+    	background-color:map-get($colors, yellow);
+    	background-image:url(../img/arrow_left.svg);
+    }
+	.slick-next, .slick-prev{
+	    width: 38px;
+	    height: 38px;
+	    background-repeat: no-repeat;
+	    background-position: center center;
+	    float: left;
+	}
+
+}
+
+section.parrafote{
+	padding: 0;
+	background-image: url('../img/bg_consultorio.jpg');
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center center;
+	min-height: 240px;
+	p{
+		color: map-get($colors, dark);
+	}
+	&.parrafo_negro{
+		background-image: none;
+		background: map-get($colors, dark);
+		h1, h2, p, ul.lista_de_links li a{
+			color: map-get($colors, white);
+		}
+		ul.lista_de_links li a{
+			background: url(../img/link_claro.svg) no-repeat left center;
+		}
+	}
+	&.parrafo_rojo{
+		background-image: none;
+		background: map-get($colors, red);
+		h1, p{
+			color: map-get($colors, white);
+		}
+	}
+	&.parrafo_blanco{
+		background-image: none;
+		background: map-get($colors, white);
+		h1, p{
+			color: map-get($colors, dark);
+		}
+	}
+	&.parrafoconfoto{
+		padding:0;
+	}
+	.confoto{
+		background-size: cover;
+		min-height: 240px;
+	}
+	&.p_stacked{
+		.row{
+			margin-bottom: 182px;
+			&:last-child{
+				margin-bottom: 0;
+			}
+		}
+	}
+	h1{
+		font-size: 19px;
+	}
+	p{
+		font-size: 13px;
+	}
+}
+
+section.actividades_listado{
+	background-image: url(../img/bg_actividades.jpg);
+	background-repeat: no-repeat;
+	background-size: cover;
+	padding: 120px 0;
+	h3{
+		margin-bottom: 32px;
+	}
+	a.cada_actividad{
+		height: 360px;
+		width: 100%;
+		display: block;
+		padding: 22px 12px;
+		position: relative;
+		margin-bottom: 62px;
+		p, h2{
+			color: map-get($colors, white);
+			text-decoration: none;
+		}
+		p.pseudolink{
+			color: map-get($colors, yellow);
+			position: absolute;
+			bottom: 0;
+			left: 12px;
+		}
+		&:hover{
+			background: map-get($colors, yellow);
+			text-decoration: none;
+			h2, p{
+				text-decoration: none;
+			}
+			p.pseudolink{
+				color: map-get($colors, white);
+			}
+		}
+	}
+}
+
+
+section.thumbs_reportajes{
+	background: map-get($colors, light_beige);
+	padding: 120px 0;
+	.grid{
+		margin: 0 auto;
+	}
+	h3{
+		margin-bottom: 32px;
+		font-size: 28px
+	}
+	a.cada_reportaje{
+		background-color: map-get($colors, white);
+		display: block;
+		padding:22px 22px 60px 22px;
+		height: 340px;
+		&:hover{
+			text-decoration: none;
+			background-color: map-get($colors, red);
+			h2, p{
+				text-decoration: none;
+				color: map-get($colors, white);
+		 	}
+		}
+		h2{
+			color: map-get($colors, dark);
+		}
+		background-image: url(../img/flechanegra.svg);
+		background-position: bottom right;
+		background-repeat: no-repeat;
+	}
+	&.parablog{
+		    margin-top: -100px;
+		a.cada_reportaje{
+			height: auto;
+			margin-bottom: 12px;
+			padding:0;
+		}
+		.grid-item{
+			width: 290px;
+			h2{
+				font-size: 19px;
+				padding: 2px 22px 78px 22px;
+			}
+			p{
+				padding: 13px 22px 12px 22px;
+    			margin: 0;
+			}
+		}
+	}
+}
+
+
+
+section.big_quote{
+	background-color: map-get($colors, beige);
+	padding-top: 32px;
+	padding-bottom: 32px;
+	.quoteimg{
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center center;
+		height: 100px;
+		width: 100px;
+		border-radius: 100px;
+		border: 1px solid  map-get($colors, dark);
+	}
+	p{
+		padding: 0px;
+		font-size: 14px;
+		color: map-get($colors, dark);
+	}
+	.blockquote{
+		background: url('../img/comilla2.svg') no-repeat top left;
+		p{
+			padding-top: 12px;
+			font-size: 14px;
+			font-weight: lighter;
+			color: map-get($colors, dark);
+			font-style: italic;
+			padding-left: 48px;
+		}
+	}
+
+}
+
+section.big_lista{
+	h1{
+		margin-bottom: 32px;
+	}
+	padding: 120px 0;
+	background: url(../img/bg_biglista.jpg) no-repeat;
+	background-size: cover;
+	ol {
+	  list-style: none;
+	  counter-reset: my-awesome-counter;
+	  padding: 20px 0;
+	}
+	ol li {
+		border-bottom: 1px solid lighten((map-get($colors, dark)), 60%);
+		padding: 20px 0;
+	 	counter-increment: my-awesome-counter;
+	}
+	ol li::before {
+	  content: counter(my-awesome-counter) ". ";
+	  color: map-get($colors, red);
+	  font-weight: bold;
+	  margin-right: 10px;
+	}
+	p{
+		color: map-get($colors, dark);
+		padding: 12px 0;
+	}
+}
+
+section.plan_de_estudios{
+	background: url('../img/aguila.svg') map-get($colors, dark) no-repeat left bottom;
+	padding-bottom: 42px;
+	h1{
+		margin-bottom: 32px;
+		font-size: 24px;
+	}
+	.fondomenutabs{
+		background-color:map-get($colors, white);
+	}
+	.nav.nav-tabs{
+		width: 100%;
+		border: none;
+		.nav-link{
+			text-transform: uppercase;
+			color: map-get($colors, dark_gray);
+			font-size:13px;
+			font-weight: bold;
+			border: none;
+			padding: 13px;
+			&:hover{
+				color: map-get($colors, dark);
+			}
+			&.active{
+				color: map-get($colors, red);
+				border: none;
+			}
+		}
+	}
+	.tab-content{
+		background: map-get($colors, white);
+		width: 100%;
+		h2, ul{
+			padding-left: 16px;
+	    	padding-right: 22px;
+		}
+		h2{
+			font-weight: bold;
+			font-size: 18px;
+			padding-top:22px;
+			margin-bottom: 5px;
+		}
+		ul{
+			list-style: none;
+			li{
+				padding: 6px 12px 6px 0;
+	    		font-size: 13px;
+			}
+		}
+		.col_primero, .col_segundo{
+
+		}
+		.col_primero{
+			background-color: map-get($colors, light_gray);
+		}
+		.col_segundo{
+			background-color: map-get($colors, light_beige);
+		}
+	}
+	.contenedor_botones{
+		margin: 0 -15px;
+		.descargar_rojo, .descargar_amarillo{
+			display: block;
+			width: 100%;
+			padding: 22px;
+			color: map-get($colors, white);
+			font-size: 12px;
+			text-align: center;
+			&:hover{
+				text-decoration: none;
+			}
+		}
+		.descargar_rojo{
+			background: map-get($colors, red);
+			&:hover{
+				background: darken((map-get($colors, red)),10%)
+			}
+		}
+		.descargar_amarillo{
+			background: map-get($colors, yellow);
+			&:hover{
+				background: darken((map-get($colors, yellow)),10%)
+			}
+		}
+	}
+	.campo_laboral{
+		margin-top: 100px;
+	}
+	.sidebar{
+		font-size: 12px;
+    	line-height: 142%;
+    	padding: 48px 22px 32px 22px;
+    	height: 100%;
+		h2{
+		   	font-size: 24px;
+		    margin: 0 0 0px 0;
+			color: map-get($colors, white);
+		}
+		.listaporque{
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			li{
+
+				padding: 6px 6px 6px 30px;
+				color: map-get($colors, white);
+				background-repeat: no-repeat;
+				background-position: 0 9px;
+				background-size: 19px;
+				font-size: 13px;
+				line-height: 120%;
+				&:first-child{
+					font-size: 18px;
+					font-weight: bold;
+				}
+				b{
+					text-transform: uppercase;
+					color:  map-get($colors, yellow);
+					font-size: 12px;
+				}
+				&.calendario{
+					background-image: url('../img/calendar_amarillo.svg');
+				}
+				&.relojito{
+					background-image: url('../img/clock_amarillo.svg');
+				}
+				&.titulito{
+					background-image: url('../img/graduation.svg');
+					background-size: 25px;
+				}
+				&.perfil{
+					background-image: url('../img/user_amarillo.svg');
+				}
+				p{
+					color: map-get($colors, white);
+					margin-bottom: 8px;
+				}
+			}
+		}
+
+	}
+}
+
+section.acbsp{
+	margin-top: -120px;
+	margin-bottom: 130px;
+	.row_acbsp{
+		height: 400px;
+		background: url(../img/acbsp_fondo.png) no-repeat right bottom map-get($colors, light_beige);
+		background-size: 90%;
+		img{
+			width: 90px;
+		}
+		h1{
+			font-size: 42px;
+    		margin-bottom: 32px;
+		}
+		img,h1{
+			padding-left: 32px;
+		}
+	}
+	.logoacbsp{
+		margin-bottom: 23px
+	}
+}
+
+
+
+section.section_galeria{
+	background-color: map-get($colors, light_beige);
+	padding: 120px 0;
+	.cont_slider{
+		position: relative;
+	}
+	h1{
+		padding-bottom: 32px
+	}
+	.arrowslidergal, .arrowslidergal_deportes, .arrowslidergal_mlpl, .arrowslidergal_josefinapla, .arrowslidergal_biblioteca, .arrowslidergal_odonto, .arrowslidergal_radiotv{
+	    position: absolute;
+    	z-index: 80;
+    	bottom: 0;
+    	right: 0;
+    	.slick-next{
+	    	background-color:map-get($colors, red);
+	    	background-image:url(../img/arrow_right.svg);
+	    	float: right;
+	    }
+	    .slick-prev{
+	    	background-color:map-get($colors, yellow);
+	    	background-image:url(../img/arrow_left.svg);
+	    	float: left;
+	    }
+		.slick-next, .slick-prev{
+		    width: 38px;
+		    height: 38px;
+		    background-repeat: no-repeat;
+		    background-position: center center;
+		    float: left;
+		}
+    }
+}
+
+
+
+
+.objetivo_campo{
+	padding-top: 60px;
+	padding-bottom: 60px;
+	h2{
+		font-size: 24px;
+	}
+	p{
+		color: map-get($colors, dark);
+		font-size: 14px;
+	}
+}
+
+ul.ul_vinetas_rombo {
+	list-style: none;
+	padding: 0;
+	li{
+		position: relative;
+		padding: 12px 12px 12px 22px;
+		color: map-get($colors, dark);
+		font-size: 14px;
+	}
+	li::before{
+		content: '';
+		width: 8px;
+		height: 8px;
+		background: map-get($colors, yellow);
+		transform: rotate(45deg);
+		display: block;
+    	position: absolute;
+    	left: 2px;
+    	top: 19px;
+	}
+}
+
+
+footer{
+	background: url("../img/logo_footer_opacity.png") map-get($colors, dark) no-repeat -400px 30px;
+	background-size:100%;
+	color: map-get($colors, white);
+	padding: 0px 0 20px 0px;
+	.footerlogo{
+		max-width: 141px;
+		width: auto;
+	}
+	p, li{
+		font-size: 14px;
+		color: map-get($colors, white);
+		list-style: none;
+		padding:4px 0;
+	}
+	ul.links, ul.redes{
+		margin:0;
+		padding: 0;
+	}
+	ul.links a{
+		color: map-get($colors, white);
+		&:hover{
+			color: map-get($colors, white);
+			text-decoration: none;
+			padding-left: 6px;
+		}
+	}
+	ul.redes li{
+		display: inline-block;
+	}
+	ul.redes a{
+		&.instagram{
+			background-image:url(../img/ic_insta.svg);
+		}
+		&.twitter{
+			background-image:url(../img/ic_twitter.svg);
+		}
+		&.facebook{
+			background-image:url(../img/ic_facebook.svg);
+		}
+		&.googleplus{
+			background-image:url(../img/ic_googleplus.svg);
+		}
+		background-repeat:no-repeat;
+		background-size: contain;
+		width: 28px;
+		height: 28px;
+		display: block;
+		margin-right: 3px;
+		&.youtube{
+			background-image:url(../img/ic_youtube.svg);
+			width: 27px;
+    		height: 27px;
+		}
+
+	}
+
+	ul.bottommenu{
+		display: flex;
+   		justify-content: space-around;
+   		padding: 0;
+   		margin: 0 0 0 0;
+		li{
+			a{
+				color: map-get($colors, white);
+				font-weight: bold;
+			    text-align: center;
+			    text-transform: uppercase;
+			    display: block;
+			    padding: 22px 0;
+			}
+		}
+	}
+}
+
+header#main_header{
+
+	position: fixed;
+	z-index: 100;
+	width: 100%;
+	top: 0;
+	left: 0;
+	.cont_header{
+		background: map-get($colors,white);
+		.navbar-brand-cont{
+			a.navbar-brand{
+				//width: 156px;
+				padding: 0px 0 8px 0;
+		    	margin: 0;
+		    	position: relative;
+		    	display: block;
+		    	img.escudo{
+		    		position: absolute;
+				    top: 6px;
+				    left: 0;
+				    z-index: 2000;
+				    width: 69px;
+
+				    @media screen and (min-width: $s_large){
+			    		top: 2px;
+			    		width: auto;
+
+			    	}
+		    	}
+		    	img.logotexto{
+		    		margin-left: 89px;
+		    	}
+			}
+		}
+
+		ul.toplinks{
+			padding: 0;
+			margin: 0;
+			li, .custom-select{
+				display: inline-block;
+				font-weight: bold;
+				font-family: $uaafont;
+				color: map-get($colors, dark);
+				font-size: 12px;
+				margin-left: 14px;
+				&.linkschicos{
+					padding: 0 0 0 16px;
+					background: no-repeat left center;
+					&.ico_contacto{
+						background-image:url("../img/ico_contacto.svg");
+					}
+					&.ico_directorio{
+						background-image:url("../img/ico_directorio.svg");
+					}
+				}
+				&.link_select{
+					padding: 0;
+
+					.custom-select{
+						margin: -3px 0 0 0;
+						border: none;
+						background: no-repeat right center;
+						background-image:url("../img/ico_chevron.svg");
+						padding: 0 20px 0 0;
+						height: auto;
+						&:hover{
+							cursor: pointer;
+						}
+					}
+					&:hover{
+						cursor: pointer;
+					}
+				}
+				a{
+					color: map-get($colors, dark);
+				}
+
+			}
+		}
+		.input-group.main_seach_input{
+			input{
+				font-weight: bold;
+				font-family: $uaafont;
+				color: map-get($colors, dark);
+				font-size: 11px;
+				border: none;
+				border-bottom: 2px solid map-get($colors, dark);
+				padding: 0;
+				margin: 0;
+				border-radius: 0;
+				height: 32px;
+				&:focus, &:active{
+					outline: none;
+					box-shadow: none;
+				}
+			}
+			.input-group-append{
+				.btn{
+					background: url("../img/ico_searchj.svg") map-get($colors, yellow) no-repeat center center;
+					border-radius: 0;
+					min-width: 38px;
+				}
+			}
+		}
+		ul.topredes{
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			text-align: right;
+			li{
+				list-style: none;
+				display: inline-block;
+				padding: 0;
+				margin: 0 3px;
+				.redestopimg{
+					    max-width: 20px;
+				}
+			}
+		}
+	}
+
+}
+#main_navbar.navbar{
+	padding: 0;
+	button{
+		&:focus, &:active{
+    		outline: none;
+    		box-shadow: none;
+    	}
+	}
+	.navbar-toggler-icon{
+		background:url('../img/menublanco.svg') no-repeat center center;
+		background-size: 22px;
+    	margin-top: 0px;
+
+	}
+	.darknav{
+		background: map-get($colors, dark);
+		width: 100%;
+		ul.navbar-nav{
+
+			margin-left: auto;
+			li.nav-item{
+				a.nav-link{
+					color: map-get($colors, white);
+					font-family: $uaafont;
+					margin-right:3px;
+					font-size: 13px;
+				    padding: 12px;
+				    @media screen and (min-width: $s_large){
+				    	padding: 12px 20px;
+				    }
+					&:hover{
+						//border-bottom: 6px solid map-get($colors, yellow);
+						color: map-get($colors, yellow);
+					}
+				}
+				&.dropdown:hover{
+					a.nav-link{
+						color: map-get($colors, red);
+						background: map-get($colors, light_beige);
+					}
+				}
+			&.item_ecampus{
+
+				margin-right: -3px;
+				a{
+					background: map-get($colors, red);
+					color: map-get($colors, white);
+					transition: .2s linear all;
+					//border-bottom: 6px solid map-get($colors, yellow);
+					&:hover{
+						background-color: map-get($colors, yellow);
+						color: #fff;
+					}
+				}
+			}
+			.dropdown-menu{
+				background: map-get($colors, light_beige);
+				border-radius: 0;
+				border: none;
+				padding: 0;
+				box-shadow: 0 16px 5px 0px rgba(0, 0, 0, 0.2);
+				width: 100%;
+    			margin-top: -3px;
+    			ul{
+    				padding: 0;
+    				margin: 0;
+    				li{
+    					display: block;
+    					font-weight: bold;
+    					list-style: none;
+    					font-size: 14px;
+    					@media screen and (min-width: $s_large){
+    						font-size: 16px;
+    					}
+    					.dropdown-item{
+    						white-space: normal;
+    						font-weight: normal;
+						    font-size: 11px;
+						    padding: 11px 22px;
+						    background: url("../img/chevron-right.svg") no-repeat left 8px;
+						    padding: 4px 4px 4px 12px;
+						    margin: 0;
+						    transition: .2s linear all;
+							&:hover{
+								color: map-get($colors, yellow);
+								//padding-left: 14px;
+							}
+							@media screen and (min-width: $s_large){
+	    						font-size: 13px;
+	    					}
+						}
+						ul{
+				    		margin-left: 12px;
+				    	}
+    				}
+    			}
+				.menu_imagen{
+					background-repeat: no-repeat;
+					background-size: cover;
+					background-position: center center;
+				}
+			}
+		}
+	}
+}/*
+	&.scrolled-nav{
+		background: map-get($colors, dark);
+		.navbar-brand{
+			width: 180px;
+			.logocolor{
+				display: block;
+			}
+			.logoblanco{
+				display: none;
+			}
+		}
+	}*/
+}
+
+.navbar-collapse.collapse.show{
+	background-color:  map-get($colors, dark);
+	ul.navbar-nav li.nav-item a.nav-link{
+		border-bottom: 6px solid map-get($colors, dark);
+		padding: 6px 10px;
+	}
+}
+
+.big_spacer{
+	height: 100px
+}
+.med_spacer{
+	height: 60px
+}
+
+ul.lista_de_links{
+	list-style: none;
+	padding: 0;
+	li{
+		margin-bottom: 10px;
+		a{
+			background: url(../img/link.svg) no-repeat left center;
+			background-size: 12px;
+			padding-left: 20px;
+			border: none;
+			color: map-get($colors, dark);
+			transition: .2s linear all;
+			font-size: 12px;
+			&:hover{
+				padding-left:27px;
+				text-decoration: none;
+				color: map-get($colors, red);
+			}
+		}
+	}
+	&.black_back{
+		li{
+			a{
+				color: map-get($colors, white);
+				background: url(../img/link_claro.svg) no-repeat left center;
+				background-size: 12px;
+			}
+		}
+	}
+}
+
+
+.jumbotron{
+	background-image: url("../img/main_bg.jpg");
+	background-size: cover;
+	border-radius: 0;
+	padding: 59px 0;
+    margin: 137px 0 0px 0;
+    background-position: center center;
+	@media screen and  (min-width: $s_large){
+    	margin: 104px 0 0px 0;
+	}
+	h1{
+		font-size: 24px;
+		margin: 0;
+		font-weight: 600;
+	}
+	h3 {
+	    font-size: 15px;
+	    text-transform: normal;
+	    margin: 0;
+	}
+}
+
+.p_home{
+	.jumbotron{
+		padding: 19px 0;
+    	margin: 134px 0 0px 0;
+    	@media screen and  (min-width: $s_large){
+	    	margin: 105px 0 0px 0;
+		}
+	}
+}
+
+.jumbotron h1.color_white{
+	text-shadow: 1px 1px 1px rgba(0,0,0,.5);
+}
+
+input.mainsearch{
+	background-image: url('../img/search.svg');
+	background-repeat: no-repeat;
+	background-position: 12px 19px;
+	width: 100%;
+	border: none;
+	border-radius: 3px;
+	width: 100%;
+	font-size: 16px;
+	padding: 19px 20px 19px 50px;
+	border: 1px solid map-get($colors, light_gray);
+	&:focus {
+        outline: none;
+        box-shadow: none;
+    }
+}
+
+#search-careers{
+	list-style-type: none;
+	position: absolute;
+    width: 100%;
+    padding: 0 30px 0 0;
+    margin: 0;
+    z-index: 40;
+	li{
+		// display: none;
+		border: none;
+		margin-top: -2px; /* Prevent double borders */
+		background-color: map-get($colors, white);
+		border-bottom:3px solid map-get($colors, light_gray);
+		&:hover{
+			background-color: map-get($colors, light_gray);
+		}
+		& > .row{
+			height: 83px;
+		}
+		a{
+			padding: 0 12px;
+			text-decoration: none;
+			font-size: 17px;
+			color: map-get($colors, dark_gray);
+			display: block;
+			&.btn-primary{
+				font-size: 14px;
+				padding:6px 12px;
+				color: map-get($colors, white);
+				display: inline-block;
+				margin: 0 12px 0 0;
+    			float: right;
+    			font-weight: normal;
+    			&:focus{
+					@include fuerafocus;
+				}
+			}
+		}
+		.info_de_busqueda{
+			text-align: center;
+			a{
+				color: map-get($colors, yellow);
+			    font-style: italic;
+			    font-size: 13px;
+			    display: inline-block;
+				img{
+					max-height: 62px
+				}
+			}
+		}
+	}
+}
+
+.apartado_internacional, .apartado_nacional{
+	margin-top: 100px
+}
+
+.row_btn_cont{
+	a{
+		color: map-get($colors, white) !important;
+		&:hover{
+			color: map-get($colors, white) !important;
+			cursor: pointer;
+		}
+	}
+}
+#volver_arriba{
+	cursor: pointer;
+}
+
+.tabla_de_carreras{
+	text-align: center;
+	a{
+		color: map-get($colors, dark) !important;
+		transform: .2s linear all;
+		&:hover{
+			text-decoration: none;
+			color: map-get($colors, yellow) !important;
+		}
+	}
+	.rowtabla{
+		border-bottom: 2px solid map-get($colors, light_gray);
+		a{
+		    background: url("../img/chevron-right.svg") no-repeat left 4px;
+		    padding-left: 12px;
+		    margin: 0;
+		    transition: .2s linear all;
+		    background-size: 6px;
+		    &:hover{
+		    	color: map-get($colors, yellow);
+		    	padding-left: 14px;
+		    }
+		}
+	}
+	p{
+	    font-size: 13px;
+	    margin: 0;
+	    font-weight: lighter;
+	    padding: 13px 0;
+	    color: map-get($colors, dark);
+	}
+	&.tabla_titulos{
+		font-weight: bold;
+	    font-size: 18px;
+	    border-bottom: 6px solid map-get($colors, red);
+	    padding-bottom: 11px;
+	}
+	img.img_acreditacion{
+		max-height: 38px;
+    	margin: 0;
+	}
+}
+
+
+
+.p_404{
+	.jumbotron{
+		//margin: 0;
+		.btn-primary{
+			margin-top: 32px;
+		}
+	}
+}
+
+.hidden{
+	display: none;
+}
+
+.flag-item img{
+    width: 24px;
+    margin-right: 10px;
+    margin-top: 10px;
+}
+a.flag-item{
+    display: block;
+    margin-bottom: 18px;
+    color:#222222 !important;
+    border-bottom: 0px !important;
+    &:hover{
+    	text-decoration: none;
+    	color: map-get($colors, red) !important;
+    }
+}
+
+.background-modal{
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  background-size: 30%;
+  padding-bottom: 20px !important;
+  padding-top: 20px !important;
+}
+.background-modal .close{
+  margin-top: -30px;
+  margin-right: -10px;
+}
+.parrafo_negro{
+		h1, h2, p, ul.lista_de_links li a{
+			color: map-get($colors, white);
+		}
+		ul.lista_de_links li a{
+			background: url(../img/link_claro.svg) no-repeat left center;
+			background-size: 12px;
+			padding-left: 20px;
+			border: none;
+		}
+		p{
+			a{
+				color: map-get($colors, red);
+			}
+		}
+}
+.parrafo_blanco{
+	p{
+			a{
+				color: map-get($colors, red);
+			}
+		}
+}
+
+ .slick-list > .slick-track{
+ 	margin-left: 0;
+ }
+
+.gmap-container {
+    width: 100%;
+    height: 400px;
+    margin: 0 auto;
+}
+
+.gmap-container.tiny {
+    height: 200px;
+}
+
+
+.dropdown, .dropleft, .dropright, .dropup {
+    position: static;
+}
+
+.dropdown>.dropdown-menu {
+  top: 200%;
+  transition: 0.3s all ease-in-out;
+}
+.dropdown:hover>.dropdown-menu {
+  display: block;
+  top: 100%;
+}
+
+.dropdown>.dropdown-toggle:active {
+  /*Without this, clicking will make it sticky*/
+    pointer-events: none;
+}
+
+
+.gsc-control-cse {
+    padding: 6px 0 0 0 !important;
+}
+
+.gsc-input-box{
+	border: none !important;
+}
+
+table.gsc-search-box td.gsib_a{
+	padding: 0 !important;
+}
+
+
+.gsc-search-box-tools .gsc-search-box .gsc-input .gsc-input-box input.gsc-input{
+	font-weight: bold !important;
+    font-family: "Montserrat", sans-serif !important;
+    color: #2A2A2A !important;
+    font-size: 11px !important;
+    border: none !important;
+    border-bottom: 2px solid #2A2A2A !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    height: 32px !important;
+    min-width: 180px !important;
+}
+
+.gsc-search-box-tools .gsc-search-box .gsc-input{
+	padding-right: 0 !important;
+}
+
+.gsc-search-button-v2,
+.gsc-search-button-v2:hover,
+.gsc-search-button-v2:focus{
+	background:  #F39C12 no-repeat center center !important;
+    border-radius: 0 !important;
+    min-width: 38px !important;
+    border: none !important;
+    padding: 9px 13px !important;
+}
+
+.gsst_a .gscb_a{
+	color: map-get($colors, light_gray);
+}
+
+///*********  bloques.  *******/////
+
+body.p_generico.p_promo h1 {
+    color: white;
+}
+
+section.parrafote.parrafo_negro.bloque-color,
+section.parrafote.parrafo_blanco.bloque-color {
+    padding: 42px 0 !important;
+}
+
+@media (max-width: 1265px){
+
+}
+
+/* important  */
+@media (min-width: 1200px){
+	.container {
+	    max-width: 1320px;
+	}
+}
